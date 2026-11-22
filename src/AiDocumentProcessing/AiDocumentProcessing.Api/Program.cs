@@ -1,12 +1,15 @@
 using AiDocumentProcessing.Api;
 using AiDocumentProcessing.Api.Endpoints;
+using AiDocumentProcessing.Application;
 using AiDocumentProcessing.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddSwagger();
 
+builder.Services.SetUpApplication();
 builder.Services.SetUpInfrastructure(builder.Configuration);
+
 
 var app = builder.Build();
 
@@ -16,7 +19,7 @@ if (app.Environment.IsProduction())
     app.UseHttpsRedirection();
 }
 
-SampleEndpoints.Map(app);
+AiEndpoints.Map(app);
 
 app.UseConfiguredSwagger();
 

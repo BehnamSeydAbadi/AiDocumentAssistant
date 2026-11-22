@@ -1,5 +1,6 @@
 ﻿using System.ClientModel;
 using AiDocumentProcessing.Application.Services;
+using AiDocumentProcessing.Application.Services.Interfaces;
 using OpenAI;
 using OpenAI.Chat;
 

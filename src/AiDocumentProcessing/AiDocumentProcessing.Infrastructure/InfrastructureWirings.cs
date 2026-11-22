@@ -1,4 +1,5 @@
 ﻿using AiDocumentProcessing.Application.Services;
+using AiDocumentProcessing.Application.Services.Interfaces;
 using AiDocumentProcessing.Infrastructure.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
