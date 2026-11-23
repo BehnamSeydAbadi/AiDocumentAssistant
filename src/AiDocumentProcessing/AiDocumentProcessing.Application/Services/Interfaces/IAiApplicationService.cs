@@ -4,5 +4,6 @@ namespace AiDocumentProcessing.Application.Services.Interfaces;
 
 public interface IAiApplicationService : IApplicationService
 {
-    Task<string> GetResponse(string prompt);
+    Task<string> GetResponseAsync(string prompt);
+    Task<float[]> GetEmbeddingsAsync(string input);
 }

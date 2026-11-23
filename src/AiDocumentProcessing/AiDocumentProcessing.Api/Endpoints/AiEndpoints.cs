@@ -11,7 +11,7 @@ public class AiEndpoints
         app.MapGet("/ai/chat",
             async ([FromServices] IAiApplicationService aiApplicationService, [FromQuery] string prompt) =>
             {
-                var response = await aiApplicationService.GetResponse(prompt);
+                var response = await aiApplicationService.GetResponseAsync(prompt);
                 return Results.Ok(response);
             });
 

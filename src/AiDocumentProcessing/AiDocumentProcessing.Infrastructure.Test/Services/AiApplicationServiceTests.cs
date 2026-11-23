@@ -32,10 +32,10 @@ Time spent playing alone does not determine whether gaming is harmful; its effec
         var aiApplicationService = new AiApplicationService(aiConfig);
         var prompt = GetPrompt(RagData, questionPrompt);
 
-        var generatedResponse = await aiApplicationService.GetResponse(prompt);
+        var generatedResponse = await aiApplicationService.GetResponseAsync(prompt);
 
         var evaluationPrompt = GetEvaluationPrompt(RagData, questionPrompt, generatedResponse);
-        var evaluationResponseInJson = await aiApplicationService.GetResponse(evaluationPrompt);
+        var evaluationResponseInJson = await aiApplicationService.GetResponseAsync(evaluationPrompt);
         var evaluationResult = JsonConvert.DeserializeObject<EvaluationResult>(evaluationResponseInJson);
         evaluationResult.Should().NotBeNull();
         evaluationResult.Relevance.Should().BeGreaterThanOrEqualTo(4);

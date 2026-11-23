@@ -7,6 +7,8 @@ public class AiConfiguration
 {
     public required string BaseUrl { get; set; }
     public required string ApiKey { get; set; }
+    public required string ChatModel { get; set; }
+    public required string EmbeddingModel { get; set; }
 }
 
 public static class AiConfigurator
