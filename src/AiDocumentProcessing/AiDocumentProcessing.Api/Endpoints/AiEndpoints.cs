@@ -1,5 +1,5 @@
-﻿using AiDocumentProcessing.Application.Services;
-using AiDocumentProcessing.Application.Services.Interfaces;
+﻿using AiDocumentProcessing.Application.Services.Interfaces;
+using AiDocumentProcessing.Application.Usecases.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AiDocumentProcessing.Api.Endpoints;
@@ -16,9 +16,12 @@ public class AiEndpoints
             });
 
         app.MapPost("/ai/upload-document",
-            async ([FromServices] IDocumentApplicationService documentApplicationService, IFormFile file) =>
+            async ([FromServices] IUploadPdfDocumentUsecase uploadPdfDocumentUsecase, IFormFile file) =>
             {
-                await documentApplicationService.ProcessAsync(file.OpenReadStream());
+                await uploadPdfDocumentUsecase.ExecuteAsync(new UploadPdfDocumentRequest
+                {
+                    FileStream = file.OpenReadStream()
+                });
                 return Results.Ok();
             }).DisableAntiforgery();
     }

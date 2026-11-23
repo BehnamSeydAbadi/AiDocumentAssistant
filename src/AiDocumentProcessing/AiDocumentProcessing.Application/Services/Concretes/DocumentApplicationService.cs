@@ -6,10 +6,10 @@ namespace AiDocumentProcessing.Application.Services.Concretes;
 
 internal class DocumentApplicationService : IDocumentApplicationService
 {
-    public async Task ProcessAsync(Stream stream)
+    public PdfContent[] ExtractPdfContent(Stream stream)
     {
-        await Task.CompletedTask;
-        
+        var pdfContents = new List<PdfContent>();
+
         using var pdf = PdfDocument.Open(stream);
 
         foreach (var page in pdf.GetPages())
@@ -18,11 +18,17 @@ internal class DocumentApplicationService : IDocumentApplicationService
 
             if (string.IsNullOrWhiteSpace(text))
             {
-                Console.WriteLine($"Page {page.Number}: no text extracted.");
+                // TODO: Log the empty page
                 continue;
             }
 
-            Console.WriteLine($"Page {page.Number}: {text}");
+            pdfContents.Add(new PdfContent
+            {
+                TextContent = text,
+                PageNumber = page.Number
+            });
         }
+
+        return pdfContents.ToArray();
     }
 }
