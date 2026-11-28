@@ -30,6 +30,9 @@ public static class InfrastructureWirings
         
         var configurationSection = configuration.GetSection(nameof(QdrantConfiguration));
         var qdrantConfiguration = configurationSection.Get<QdrantConfiguration>()!;
-        services.AddSingleton(new QdrantClient(qdrantConfiguration.Host, qdrantConfiguration.Port, qdrantConfiguration.Https)); 
+        var qdrantClient = new QdrantClient(qdrantConfiguration.Host, qdrantConfiguration.Port, qdrantConfiguration.Https);
+        var task = qdrantClient.CollectionExistsAsync("TestCollection");
+        task.Wait();
+        services.AddSingleton(qdrantClient); 
     }
 }

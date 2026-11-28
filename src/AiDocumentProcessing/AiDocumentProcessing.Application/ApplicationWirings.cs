@@ -22,6 +22,7 @@ public static class ApplicationWirings
 
     private static void RegisterUseCases(IServiceCollection services)
     {
-        services.AddScoped<IUploadPdfDocumentUsecase, UploadPdfPdfDocumentUsecase>();
+        services.AddScoped<IUploadPdfDocumentUsecase, UploadPdfDocumentUsecase>();
+        services.AddScoped<IChatUsecase, ChatUsecase>();
     }
 }

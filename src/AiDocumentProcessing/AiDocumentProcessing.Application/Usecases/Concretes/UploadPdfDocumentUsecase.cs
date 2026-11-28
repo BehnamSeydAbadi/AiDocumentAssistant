@@ -3,7 +3,7 @@ using AiDocumentProcessing.Application.Usecases.Interfaces;
 
 namespace AiDocumentProcessing.Application.Usecases.Concretes;
 
-internal class UploadPdfPdfDocumentUsecase(
+internal class UploadPdfDocumentUsecase(
     IPersistenceApplicationService persistenceApplicationService,
     IDocumentApplicationService documentApplicationService,
     IAiApplicationService aiApplicationService

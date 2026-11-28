@@ -1,4 +1,5 @@
 ﻿using AiDocumentProcessing.Application.Services.Interfaces;
+using AiDocumentProcessing.Application.Usecases.Concretes;
 using AiDocumentProcessing.Application.Usecases.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,9 +10,12 @@ public class AiEndpoints
     public static void Map(WebApplication app)
     {
         app.MapGet("/ai/chat",
-            async ([FromServices] IAiApplicationService aiApplicationService, [FromQuery] string prompt) =>
+            async ([FromServices] IChatUsecase chatUsecase, [FromQuery] string prompt) =>
             {
-                var response = await aiApplicationService.GetResponseAsync(prompt);
+                var response = await chatUsecase.ExecuteAsync(new ChatRequest
+                {
+                    Prompt = prompt
+                });
                 return Results.Ok(response);
             });
 

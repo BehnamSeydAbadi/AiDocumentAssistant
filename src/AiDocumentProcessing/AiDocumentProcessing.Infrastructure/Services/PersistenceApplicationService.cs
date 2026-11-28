@@ -29,11 +29,40 @@ internal class PersistenceApplicationService(QdrantClient qdrantClient) : IPersi
             };
 
             foreach (var (key, value) in point.Payloads)
-                pointStruct.Payload.Add(key, (Value)value);
+                pointStruct.Payload.Add(key, value: ToQdrantValue(key, value));
 
             points.Add(pointStruct);
         }
 
         await qdrantClient.UpsertAsync(collection.Name, points);
+    }
+
+    public async Task<QueryResult[]> QueryAsync(string collectionName, float[] promptEmbeddings)
+    {
+        var scoredPoints = await qdrantClient.QueryAsync(collectionName, query: promptEmbeddings);
+
+        return scoredPoints.Select(scoredPoint => new QueryResult
+        {
+            Text = scoredPoint.Payload["text"].StringValue,
+            FileName = scoredPoint.Payload["fileName"].StringValue,
+            PageNumber = (int)scoredPoint.Payload["pageNumber"].IntegerValue,
+            Score = scoredPoint.Score
+        }).ToArray();
+    }
+
+
+    private static Value ToQdrantValue(string key, object? value)
+    {
+        return value switch
+        {
+            string s => new Value { StringValue = s },
+            int i => new Value { IntegerValue = i },
+            long l => new Value { IntegerValue = l },
+            bool b => new Value { BoolValue = b },
+            float f => new Value { DoubleValue = f },
+            double d => new Value { DoubleValue = d },
+            _ => throw new ArgumentException(
+                $"Unsupported payload type for '{key}': {value?.GetType().Name ?? "null"}.")
+        };
     }
 }
