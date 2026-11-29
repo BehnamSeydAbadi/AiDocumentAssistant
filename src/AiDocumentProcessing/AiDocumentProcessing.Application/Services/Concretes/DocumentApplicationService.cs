@@ -1,5 +1,4 @@
 ﻿using AiDocumentProcessing.Application.Services.Interfaces;
-using UglyToad.PdfPig;
 using UglyToad.PdfPig.DocumentLayoutAnalysis.TextExtractor;
 
 namespace AiDocumentProcessing.Application.Services.Concretes;
@@ -10,7 +9,7 @@ internal class DocumentApplicationService : IDocumentApplicationService
     {
         var pdfContents = new List<PdfContent>();
 
-        using var pdf = PdfDocument.Open(stream);
+        using var pdf = UglyToad.PdfPig.PdfDocument.Open(stream);
 
         foreach (var page in pdf.GetPages())
         {

@@ -15,29 +15,37 @@ internal class UploadPdfDocumentUsecase(
         //TODO: Ordinary stream validations
 
         var pdfContents = documentApplicationService.ExtractPdfContent(request.FileStream);
-        var fileName = "test.pdf";
-        var collection = new Collection
+
+        var firstPageContent = pdfContents[0];
+        var firstPageEmbeddings = await aiApplicationService.GetEmbeddingsAsync(firstPageContent.TextContent);
+        var pdfDocument = new PdfDocument
         {
-            Name = fileName,
+            FileName = request.FileName,
+            EmbeddingSize = firstPageEmbeddings.Length,
+            Pages =
+            [
+                new Page
+                {
+                    Embeddings = firstPageEmbeddings,
+                    TextContent = firstPageContent.TextContent,
+                    PageNumber = firstPageContent.PageNumber
+                }
+            ]
         };
 
-        foreach (var pdfContent in pdfContents)
+        for (var index = 1; index < pdfContents.Length; index++)
         {
+            var pdfContent = pdfContents[index];
             var embeddings = await aiApplicationService.GetEmbeddingsAsync(pdfContent.TextContent);
-            collection.Size = embeddings.Length;
-            collection.Points.Add(new Collection.Point
+
+            pdfDocument.Pages.Add(new Page
             {
-                Id = Guid.NewGuid(),
-                Vectors = embeddings,
-                Payloads =
-                [
-                    new Collection.Point.Payload("text", pdfContent.TextContent),
-                    new Collection.Point.Payload("fileName", fileName),
-                    new Collection.Point.Payload("pageNumber", pdfContent.PageNumber)
-                ]
+                Embeddings = embeddings,
+                TextContent = pdfContent.TextContent,
+                PageNumber = pdfContent.PageNumber
             });
         }
 
-        await persistenceApplicationService.PersistAsync(collection);
+        await persistenceApplicationService.PersistAsync(pdfDocument);
     }
 }

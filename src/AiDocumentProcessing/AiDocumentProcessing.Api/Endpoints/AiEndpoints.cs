@@ -1,11 +1,10 @@
-﻿using AiDocumentProcessing.Application.Services.Interfaces;
-using AiDocumentProcessing.Application.Usecases.Concretes;
+﻿using AiDocumentProcessing.Application.Usecases.Concretes;
 using AiDocumentProcessing.Application.Usecases.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AiDocumentProcessing.Api.Endpoints;
 
-public class AiEndpoints
+public static class AiEndpoints
 {
     public static void Map(WebApplication app)
     {
@@ -19,12 +18,17 @@ public class AiEndpoints
                 return Results.Ok(response);
             });
 
-        app.MapPost("/ai/upload-document",
-            async ([FromServices] IUploadPdfDocumentUsecase uploadPdfDocumentUsecase, IFormFile file) =>
+        app.MapPost("/ai/upload-document/{fileName}",
+            async (
+                [FromServices] IUploadPdfDocumentUsecase uploadPdfDocumentUsecase,
+                [FromRoute] string fileName,
+                IFormFile file
+            ) =>
             {
                 await uploadPdfDocumentUsecase.ExecuteAsync(new UploadPdfDocumentRequest
                 {
-                    FileStream = file.OpenReadStream()
+                    FileStream = file.OpenReadStream(),
+                    FileName = fileName
                 });
                 return Results.Ok();
             }).DisableAntiforgery();

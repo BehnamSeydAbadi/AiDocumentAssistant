@@ -13,9 +13,9 @@ public class ChatUsecase(
     {
         const string notEnoughInformation = "The retrieved pages don't contain enough information to answer.";
 
-        var embeddings = await aiApplicationService.GetEmbeddingsAsync(request.Prompt);
-
-        var queryResults = await persistenceApplicationService.QueryAsync("test.pdf", embeddings);
+        var promptEmbeddings = await aiApplicationService.GetEmbeddingsAsync(request.Prompt);
+        
+        var queryResults = await persistenceApplicationService.QueryAsync(promptEmbeddings);
 
         if (queryResults.Length == 0)
             return new ChatResponse(notEnoughInformation);
