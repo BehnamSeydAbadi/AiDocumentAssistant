@@ -1,7 +1,7 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace AiDocumentProcessing.Infrastructure;
+namespace AiDocumentProcessing.Application.Configs;
 
 public class AiConfiguration
 {
@@ -11,7 +11,7 @@ public class AiConfiguration
     public required string EmbeddingModel { get; set; }
 }
 
-public static class AiConfigurator
+internal static class AiConfigurator
 {
     public static void ConfigAi(this IServiceCollection services, IConfiguration configuration)
     {

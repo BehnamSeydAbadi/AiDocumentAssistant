@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using AiDocumentProcessing.Application.Configs;
+using Microsoft.Extensions.Configuration;
 
 namespace AiDocumentProcessing.Infrastructure.Test.Common;
 

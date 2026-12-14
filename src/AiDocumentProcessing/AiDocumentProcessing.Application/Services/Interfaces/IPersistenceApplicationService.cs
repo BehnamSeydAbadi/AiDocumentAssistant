@@ -13,20 +13,22 @@ public class PdfDocument
 {
     public required string FileName { get; set; }
     public required int EmbeddingSize { get; set; }
-    public List<Page> Pages { get; set; } = [];
+    public List<Content> Contents { get; set; } = [];
 }
 
-public class Page
+public class Content
 {
     public required float[] Embeddings { get; set; }
     public required string TextContent { get; set; }
-    public required int PageNumber { get; set; }
+    public required int StartPageNumber { get; set; }
+    public required int EndPageNumber { get; set; }
 }
 
 public class QueryResult
 {
     public required string Text { get; set; }
     public required string FileName { get; set; }
-    public required int PageNumber { get; set; }
+    public required int StartPageNumber { get; set; }
+    public required int EndPageNumber { get; set; }
     public required float Score { get; set; }
 }

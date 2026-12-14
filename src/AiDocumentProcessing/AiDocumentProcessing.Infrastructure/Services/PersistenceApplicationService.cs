@@ -31,7 +31,7 @@ internal class PersistenceApplicationService(QdrantClient qdrantClient) : IPersi
 
         var points = new List<PointStruct>();
 
-        foreach (var page in pdfDocument.Pages)
+        foreach (var page in pdfDocument.Contents)
         {
             // What is Point?
             // A record in a collection with an ID, one or more vectors, and optional
@@ -62,8 +62,12 @@ internal class PersistenceApplicationService(QdrantClient qdrantClient) : IPersi
                 value: ToQdrantValue(key: PayloadSettings.FileName, value: pdfDocument.FileName)
             );
             pointStruct.Payload.Add(
-                key: PayloadSettings.PageNumber,
-                value: ToQdrantValue(key: PayloadSettings.PageNumber, value: page.PageNumber)
+                key: PayloadSettings.StartPageNumber,
+                value: ToQdrantValue(key: PayloadSettings.StartPageNumber, value: page.StartPageNumber)
+            );
+            pointStruct.Payload.Add(
+                key: PayloadSettings.EndPageNumber,
+                value: ToQdrantValue(key: PayloadSettings.EndPageNumber, value: page.EndPageNumber)
             );
             points.Add(pointStruct);
         }
@@ -85,7 +89,8 @@ internal class PersistenceApplicationService(QdrantClient qdrantClient) : IPersi
             {
                 Text = scoredPoint.Payload[PayloadSettings.TextContent].StringValue,
                 FileName = scoredPoint.Payload[PayloadSettings.FileName].StringValue,
-                PageNumber = (int)scoredPoint.Payload[PayloadSettings.PageNumber].IntegerValue,
+                StartPageNumber = (int)scoredPoint.Payload[PayloadSettings.StartPageNumber].IntegerValue,
+                EndPageNumber = (int)scoredPoint.Payload[PayloadSettings.EndPageNumber].IntegerValue,
                 Score = scoredPoint.Score
             }));
         }

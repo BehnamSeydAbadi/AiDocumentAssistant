@@ -15,34 +15,37 @@ internal class UploadPdfDocumentUsecase(
         //TODO: Ordinary stream validations
 
         var pdfContents = documentApplicationService.ExtractPdfContent(request.FileStream);
+        var chunks = documentApplicationService.SplitToChunks(pdfContents);
 
-        var firstPageContent = pdfContents[0];
-        var firstPageEmbeddings = await aiApplicationService.GetEmbeddingsAsync(firstPageContent.TextContent);
+        var firstChunk = chunks[0];
+        var firstChunkEmbeddings = await aiApplicationService.GetEmbeddingsAsync(firstChunk.Text);
         var pdfDocument = new PdfDocument
         {
             FileName = request.FileName,
-            EmbeddingSize = firstPageEmbeddings.Length,
-            Pages =
+            EmbeddingSize = firstChunkEmbeddings.Length,
+            Contents =
             [
-                new Page
+                new Content
                 {
-                    Embeddings = firstPageEmbeddings,
-                    TextContent = firstPageContent.TextContent,
-                    PageNumber = firstPageContent.PageNumber
+                    Embeddings = firstChunkEmbeddings,
+                    TextContent = firstChunk.Text,
+                    StartPageNumber = firstChunk.StartPage,
+                    EndPageNumber = firstChunk.EndPage
                 }
             ]
         };
 
-        for (var index = 1; index < pdfContents.Length; index++)
+        for (var index = 1; index < chunks.Length; index++)
         {
-            var pdfContent = pdfContents[index];
-            var embeddings = await aiApplicationService.GetEmbeddingsAsync(pdfContent.TextContent);
+            var chunk = chunks[index];
+            var embeddings = await aiApplicationService.GetEmbeddingsAsync(chunk.Text);
 
-            pdfDocument.Pages.Add(new Page
+            pdfDocument.Contents.Add(new Content
             {
                 Embeddings = embeddings,
-                TextContent = pdfContent.TextContent,
-                PageNumber = pdfContent.PageNumber
+                TextContent = chunk.Text,
+                StartPageNumber = firstChunk.StartPage,
+                EndPageNumber = firstChunk.EndPage
             });
         }
 

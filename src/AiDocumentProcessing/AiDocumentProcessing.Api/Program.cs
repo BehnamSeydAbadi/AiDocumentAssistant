@@ -7,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddSwagger();
 
-builder.Services.SetUpApplication();
+builder.Services.SetUpApplication(builder.Configuration);
 builder.Services.SetUpInfrastructure(builder.Configuration);
 
 

@@ -1,4 +1,4 @@
-﻿namespace AiDocumentProcessing.Infrastructure;
+﻿namespace AiDocumentProcessing.Infrastructure.Configs;
 
 public class QdrantConfiguration
 {
